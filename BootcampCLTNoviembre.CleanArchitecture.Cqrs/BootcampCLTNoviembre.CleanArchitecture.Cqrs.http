@@ -1,0 +1,6 @@
+@BootcampCLTNoviembre.CleanArchitecture.Cqrs_HostAddress = http://localhost:5004
+
+GET {{BootcampCLTNoviembre.CleanArchitecture.Cqrs_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
