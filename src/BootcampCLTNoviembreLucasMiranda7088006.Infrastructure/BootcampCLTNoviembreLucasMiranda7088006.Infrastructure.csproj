@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore" />
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\BootcampCLTNoviembreLucasMiranda7088006.Application\BootcampCLTNoviembreLucasMiranda7088006.Application.csproj" />
+    <ProjectReference Include="..\BootcampCLTNoviembreLucasMiranda7088006.Domain\BootcampCLTNoviembreLucasMiranda7088006.Domain.csproj" />
+  </ItemGroup>
+
+</Project>

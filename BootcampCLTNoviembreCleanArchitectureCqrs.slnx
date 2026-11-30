@@ -1,3 +1,8 @@
 <Solution>
-  <Project Path="BootcampCLTNoviembre.CleanArchitecture.Cqrs/BootcampCLTNoviembreCleanArchitectureCqrs.csproj" />
+  <Folder Name="/src/">
+    <Project Path="src/BootcampCLTNoviembreLucasMiranda7088006.Api/BootcampCLTNoviembreLucasMiranda7088006.Api.csproj" />
+    <Project Path="src/BootcampCLTNoviembreLucasMiranda7088006.Application/BootcampCLTNoviembreLucasMiranda7088006.Application.csproj" />
+    <Project Path="src/BootcampCLTNoviembreLucasMiranda7088006.Domain/BootcampCLTNoviembreLucasMiranda7088006.Domain.csproj" />
+    <Project Path="src/BootcampCLTNoviembreLucasMiranda7088006.Infrastructure/BootcampCLTNoviembreLucasMiranda7088006.Infrastructure.csproj" />
+  </Folder>
 </Solution>
