@@ -25,8 +25,8 @@ RUN dotnet publish "src/BootcampCLTNoviembreLucasMiranda7088006.Api/BootcampCLTN
 FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS final
 WORKDIR /app
 
-ENV ASPNETCORE_HTTP_PORTS=8080
-EXPOSE 8080
+ENV ASPNETCORE_HTTP_PORTS=8081
+EXPOSE 8081
 
 COPY --from=build /app/publish .
 
