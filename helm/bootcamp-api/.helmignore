@@ -1,0 +1,19 @@
+# Patrones ignorados por Helm al empaquetar o instalar el chart
+.DS_Store
+.git/
+.gitignore
+.bzr/
+.bzrignore
+.hg/
+.hgignore
+.svn/
+*.swp
+*.bak
+*.tmp
+*.orig
+*~
+.project
+.idea/
+*.tmproj
+.vscode/
+*.tgz

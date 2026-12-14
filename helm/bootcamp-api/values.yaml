@@ -1,0 +1,60 @@
+replicaCount: 3
+
+image:
+  repository: lucam777/bootcamp-clt-api
+  tag: "8081"
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 9090
+
+# Configuracion no sensible. Las claves con doble guion bajo siguen la
+# convencion de configuracion jerarquica de .NET.
+configMap:
+  name: bootcamp-api-config
+  aspnetcoreEnvironment: Development
+  aspnetcoreHttpPorts: "9090"
+  loggingDefault: Information
+  loggingMicrosoftAspNetCore: Warning
+  minimumStock: "1"
+  seqServerUrl: "http://seq.logging.svc.cluster.local:5341"
+
+# El Deployment siempre referencia este nombre. De forma predeterminada, el
+# Secret se crea fuera de Helm para no versionar credenciales.
+secret:
+  name: bootcamp-api-secret
+  create: true
+  connectionString: "Host=host.minikube.internal;Port=5432;Database=bootcamp_db;Username=bootcamp_user;Password=Bootcamp#2026"
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 500m
+    memory: 256Mi
+
+probes:
+  startup:
+    failureThreshold: 30
+    periodSeconds: 2
+  readiness:
+    initialDelaySeconds: 2
+    periodSeconds: 10
+  liveness:
+    initialDelaySeconds: 10
+    periodSeconds: 20
+
+podSecurityContext:
+  seccompProfile:
+    type: RuntimeDefault
+
+securityContext:
+  allowPrivilegeEscalation: false
+  capabilities:
+    drop:
+      - ALL
+  readOnlyRootFilesystem: true
+  runAsNonRoot: true

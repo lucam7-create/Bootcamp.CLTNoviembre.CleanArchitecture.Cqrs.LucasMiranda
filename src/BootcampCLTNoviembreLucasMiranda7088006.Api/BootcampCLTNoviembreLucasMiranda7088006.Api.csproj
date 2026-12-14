@@ -1,13 +1,36 @@
-<Project Sdk="Microsoft.NET.Sdk.Web">
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
 
-  <ItemGroup>
-    <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
-    <PackageReference Include="Scalar.AspNetCore" />
-  </ItemGroup>
+	<!-- Capa de presentación (Minimal API) y Composition Root:
+       conecta Application e Infrastructure sin que las capas internas conozcan Web/HTTP. -->
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+		<RootNamespace>BootcampCLTNoviembreLucasMiranda7088006.Api</RootNamespace>
+		<UserSecretsId>bootcamp-clt-noviembre-api</UserSecretsId>
+	</PropertyGroup>
 
-  <ItemGroup>
-    <ProjectReference Include="..\BootcampCLTNoviembreLucasMiranda7088006.Application\BootcampCLTNoviembreLucasMiranda7088006.Application.csproj" />
-    <ProjectReference Include="..\BootcampCLTNoviembreLucasMiranda7088006.Infrastructure\BootcampCLTNoviembreLucasMiranda7088006.Infrastructure.csproj" />
-  </ItemGroup>
+	<ItemGroup>
+		<!-- Documentación OpenAPI y UI interactiva con Scalar -->
+		<PackageReference Include="Microsoft.AspNetCore.OpenApi" />
+		<PackageReference Include="Scalar.AspNetCore" />
+
+		<!-- Integración de Serilog y destinos asíncronos (consola y Seq) -->
+		<PackageReference Include="Serilog.AspNetCore" />
+		<PackageReference Include="Serilog.Sinks.Async" />
+		<PackageReference Include="Serilog.Sinks.Console" />
+		<PackageReference Include="Serilog.Sinks.Seq" />
+
+		<!-- Enriquecedores de contexto: máquina/pod, hilo y proceso -->
+		<PackageReference Include="Serilog.Enrichers.Environment" />
+		<PackageReference Include="Serilog.Enrichers.Thread" />
+		<PackageReference Include="Serilog.Enrichers.Process" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<!-- Referencias a las capas internas de la solución -->
+		<ProjectReference Include="..\BootcampCLTNoviembreLucasMiranda7088006.Application\BootcampCLTNoviembreLucasMiranda7088006.Application.csproj" />
+		<ProjectReference Include="..\BootcampCLTNoviembreLucasMiranda7088006.Infrastructure\BootcampCLTNoviembreLucasMiranda7088006.Infrastructure.csproj" />
+	</ItemGroup>
 
 </Project>
