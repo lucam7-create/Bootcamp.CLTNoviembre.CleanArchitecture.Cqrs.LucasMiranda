@@ -59,5 +59,5 @@ catch (Exception ex) when (ex is not HostAbortedException)
 finally
 {
     //Vacía y cierra los buffers asíncronos de Serilog al salir 
-    Log.CloseAndFlush();
+    Log.CloseAndFlush();//
 }
