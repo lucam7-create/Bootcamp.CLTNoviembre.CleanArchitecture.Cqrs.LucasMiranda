@@ -28,7 +28,7 @@ spec:
               value: "Y"
           ports:
             - name: ui
-              containerPort: 80 # UI web y API
+              containerPort: 80 # puerto por defecto de Seq en Linux
               protocol: TCP
             - name: ingest
               containerPort: 5341 # ingesta de eventos (Serilog.Sinks.Seq)
