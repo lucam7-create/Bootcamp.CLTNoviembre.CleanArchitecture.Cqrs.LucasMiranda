@@ -34,13 +34,13 @@ jobs:
           dotnet-version: 10.0.x
 
       - name: Restore
-        run: dotnet restore BootcampCLTNoviembre.slnx
+        run: dotnet restore BootcampCLTNoviembreLucasMiranda7088006.slnx
 
       - name: Build
-        run: dotnet build BootcampCLTNoviembre.slnx --configuration Release --no-restore
+        run: dotnet build BootcampCLTNoviembreLucasMiranda7088006.slnx --configuration Release --no-restore
 
       - name: Test
-        run: dotnet test BootcampCLTNoviembre.slnx --configuration Release --no-build --verbosity normal
+        run: dotnet test BootcampCLTNoviembreLucasMiranda7088006.slnx --configuration Release --no-build --verbosity normal
 
       - name: Setup Helm
         uses: azure/setup-helm@v4
@@ -93,8 +93,8 @@ jobs:
       - name: Deploy Seq
         shell: powershell
         run: |
-          kubectl apply -f k8s/seq/00-namespace.yaml
-          kubectl apply -f k8s/seq
+          kubectl apply -f K8s/seq/00-namespace.yaml
+          kubectl apply -f K8s/seq
           kubectl rollout status deployment/seq --namespace logging --timeout=120s
 
       - name: Deploy API with Helm
@@ -113,6 +113,10 @@ jobs:
             --set-string image.tag=${{ needs.ci.outputs.image_tag }} `
             --set image.pullPolicy=Always `
             --set-string configMap.minimumStock=5 `
+            --set-string configMap.serilogMinimumLevel=Information `
+            --set-string configMap.serilogMicrosoftAspNetCore=Warning `
+            --set-string configMap.serilogEntityFrameworkCore=Warning `
+            --set-string configMap.serilogSystem=Warning `
             --set secret.create=true `
             --set-string "secret.connectionString=$env:DB_CONNECTION_STRING" `
             --rollback-on-failure `
